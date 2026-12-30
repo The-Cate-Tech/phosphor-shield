@@ -1,0 +1,36 @@
+[package]
+name = "phosphor-shield"
+description = "Checks how safe a Linux PC is and says in plain English what to do about it"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "phosphor_shield"
+path = "src/lib.rs"
+
+# Two programs on purpose (D16): the terminal one links no GTK, so it still
+# starts when the desktop is broken or was never installed.
+[[bin]]
+name = "phosphor-shield"
+path = "src/main.rs"
+
+[[bin]]
+name = "phosphor-shield-window"
+path = "src/gui/main.rs"
+required-features = ["window"]
+
+[features]
+default = ["window"]
+window = ["dep:gtk", "dep:adw"]
+
+[dependencies]
+shield-checks.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"], optional = true }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_5"], optional = true }

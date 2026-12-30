@@ -1,5 +1,5 @@
 # Phosphor Shield: Icon
 
-a black shield with a white rim and a centre line, "Shield" in green.
+A black shield with a light rim and a center line, "Shield" in phosphor green across it. At 16 to 32 px the word drops out and a green tick takes its place.
 
-Rules (suite design guide): one real object drawn black and modern with white accent lines, the word in phosphor green, Inter Bold, centred. Readable at 48 px; at 16 and 24 px the word may be dropped. Built by `tools/make-icon.py` into SVG plus every PNG size, installed into hicolor and baked into the AppImage.
+Made by `scripts/make-icon.py` into the SVG and every PNG size. Letter outlines from Inter ExtraBold (OFL-1.1). Follows the suite's design guide.

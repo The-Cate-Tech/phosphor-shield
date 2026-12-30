@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "date": "2026-12-30",
+  "rules": [
+    {
+      "id": "kernel-bpf-reuseport",
+      "added": "2026-12-30",
+      "title": "This kernel has a hole that attackers are using now",
+      "what": "A program already running on this PC, even inside a container, can use a mistake in the kernel to become administrator. The US cybersecurity agency CISA lists it as used in real attacks.",
+      "level": "serious",
+      "cves": ["CVE-2026-52910"],
+      "running_kernel": true,
+      "fixed": { "10": "6.12.0-264.27.1.el10_3" },
+      "advisory": "RLSA-2026:115622",
+      "read": ["https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog", "https://access.redhat.com/security/cve/CVE-2026-52910"]
+    },
+    {
+      "id": "kernel-tcp-hijack",
+      "added": "2026-12-30",
+      "title": "This kernel has a known hole in its network code",
+      "what": "Rocky rates it important and has fixed it. Example code that uses it is public.",
+      "level": "problem",
+      "cves": ["CVE-2026-143532"],
+      "running_kernel": true,
+      "fixed": { "10": "6.12.0-264.29.1.el10_3" },
+      "advisory": "RLSA-2026:120680",
+      "read": ["https://access.redhat.com/security/cve/CVE-2026-143532"]
+    },
+    {
+      "id": "glibc-output-charset",
+      "added": "2026-12-30",
+      "title": "Anyone with an account here can become administrator (glibc)",
+      "what": "glibc is a part that nearly every program uses. A 26-year-old mistake in it lets any account on this PC become administrator without the password. How it works was published in full on December 29, 2026, so expect it to be used.",
+      "level": "serious",
+      "cves": ["CVE-2026-136270"],
+      "package": "glibc",
+      "fixed": { "10": "2.39-147.el10_3.2" },
+      "advisory": "RLSA-2026:110775",
+      "read": ["https://access.redhat.com/security/cve/CVE-2026-136270", "https://www.openwall.com/lists/oss-security/2026/12/08/8"]
+    },
+    {
+      "id": "rsyslog-emergency-broadcast",
+      "added": "2026-12-30",
+      "title": "Anyone with an account here can become administrator (rsyslog)",
+      "what": "rsyslog writes the system's log to files. The way it sends emergency messages to every terminal has a mistake that lets any account on this PC become administrator. Rocky had no fixed version when this was written, so installing updates doesn't help yet. No attacks were known.",
+      "level": "problem",
+      "cves": ["CVE-2026-151656"],
+      "package": "rsyslog",
+      "bad_up_to": { "10": "8.2604.0-5.el10_3.4" },
+      "needs": [
+        { "unit_on": "rsyslog.service" },
+        { "line": { "files": ["/etc/rsyslog.conf", "/etc/rsyslog.d/*.conf"], "pattern": "^[^#]*omusrmsg" } }
+      ],
+      "read": ["https://access.redhat.com/security/cve/CVE-2026-151656", "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2vfx-pj53-8x2c"],
+      "by_hand": [
+        {
+          "why": "Until there's an update, you can switch off just those emergency messages. This puts a # in front of the line in /etc/rsyslog.conf and keeps a copy of the file. The messages still go to the log.",
+          "command": "sudo sed -i.before-shield '/omusrmsg/ s/^[^#]/#&/' /etc/rsyslog.conf && sudo rsyslogd -N1 && sudo systemctl restart rsyslog",
+          "risk": "careful",
+          "undo": "sudo mv /etc/rsyslog.conf.before-shield /etc/rsyslog.conf && sudo systemctl restart rsyslog"
+        }
+      ]
+    },
+    {
+      "id": "sssd-entra",
+      "added": "2026-12-30",
+      "title": "Logging in with a Microsoft Entra account has a hole (SSSD)",
+      "what": "SSSD checks company accounts. On PCs that use it with Microsoft Entra ID, someone in the company can become administrator by creating a group with a well-chosen name. PCs without such accounts aren't affected.",
+      "level": "problem",
+      "cves": ["CVE-2026-146567"],
+      "package": "sssd-common",
+      "fixed": { "10": "2.13.1-3.el10_3.1" },
+      "needs": [{ "unit_on": "sssd.service" }, { "installed": "sssd-idp" }],
+      "advisory": "RLSA-2026:120002",
+      "read": ["https://access.redhat.com/security/cve/CVE-2026-146567"]
+    }
+  ]
+}

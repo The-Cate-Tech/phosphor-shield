@@ -1,0 +1,58 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.TH PHOSPHOR-SHIELD 1 "December 2026" "Phosphor Shield 0.1.0"
+.SH NAME
+phosphor-shield \- check how safe this PC is, and what to do about it
+.SH SYNOPSIS
+.B phosphor-shield
+[\fIcommand\fR]
+.SH DESCRIPTION
+Looks for missing security updates, known holes, open doors and signs of tampering, and says in
+plain English what to do. Without a command it opens the window, or scans in the terminal if there
+is no desktop. Scanning only reads and makes no network connection. A fix shows its commands
+first, and runs only after you agree.
+.SH COMMANDS
+.TP
+\fBscan\fR [\fB\-\-deep\fR] [\fB\-\-all\fR] [\fB\-\-json\fR]
+Check this PC. \fB\-\-deep\fR also reads what only an administrator can, and asks for the
+password. \fB\-\-all\fR lists what was fine too.
+.TP
+\fBexplain\fR \fIID\fR [\fB\-\-risky\fR]
+Everything about one finding. \fB\-\-risky\fR also shows commands that can do real damage. \fIID\fR is its name in [brackets], the start of it, or its number.
+.TP
+\fBfix\fR \fIID\fR [\fIN\fR]
+Show a fix (the \fIN\fRth, if there are several) and run it if you say yes.
+.TP
+\fBkeep\fR \fIID\fR | \fB\-\-clear\fR
+Say that something is fine as it is, so it's no longer shown. \fB\-\-clear\fR shows everything again.
+.TP
+.B known
+The known holes on Shield's list, and the list's date.
+.TP
+.B history
+What was found and changed.
+.TP
+\fBundo\fR \fINUMBER\fR
+Take a change back.
+.TP
+\fBreport\fR [\fB\-\-ai\fR] [\fB\-\-save\fR \fIFILE\fR]
+A report for asking for help, without the names, addresses and serial numbers Shield knows of.
+.TP
+\fBlink\fR [\fBon\fR|\fBoff\fR]
+Whether Phosphor Local AI may ask Shield things. Off at first. It gets answers without your names
+and addresses, and can ask for a fix, which runs only after you agree in Shield's window.
+.TP
+\fBcall\fR \fITOOL\fR [\fIJSON\fR]
+For programs: one question, one line of JSON back. \fB\-\-tool\-schema\fR lists the tools.
+.TP
+\fB\-\-selftest\fR, \fB\-\-tool\-schema\fR, \fB\-\-version\fR, \fB\-\-help\fR
+.SH EXIT STATUS
+0: nothing to worry about. 1: something needs attention, or a fix didn't help. 2: the command couldn't be carried out.
+.SH FILES
+.TP
+.I /var/lib/phosphor\-shield/journal.jsonl
+Changes made as administrator, for undo.
+.TP
+.I ~/.local/share/phosphor\-shield/
+History, the last scan, and changes made as you.
+.SH AUTHOR
+Dennis Godowsky, a.k.a. Cate-Tech. https://github.com/The-Cate-Tech/phosphor-shield

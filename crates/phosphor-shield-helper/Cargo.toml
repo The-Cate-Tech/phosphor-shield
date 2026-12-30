@@ -1,0 +1,15 @@
+[package]
+name = "phosphor-shield-helper"
+description = "The only part of Phosphor Shield that runs as root: one narrow job at a time"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+shield-checks.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "app": "Phosphor Shield",
+  "id": "io.github.the_cate_tech.PhosphorShield",
+  "prefix": "shield",
+  "about": "Checks how safe this PC is, explains what it finds, and changes things only after the user agrees",
+  "schema": ["/usr/bin/phosphor-shield", "--tool-schema"],
+  "call": ["/usr/bin/phosphor-shield", "call"],
+  "asks_user": ["fix"],
+  "switch_on": "phosphor-shield link on"
+}

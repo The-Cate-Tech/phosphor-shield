@@ -1,81 +1,91 @@
 # Phosphor Shield
 
-An honest security and privacy checklist, plus a "who phoned home" timeline. It has no fake score and no fear marketing.
+<img src="data/icons/hicolor/128x128/apps/io.github.the_cate_tech.PhosphorShield.png" align="right" alt="">
 
-> **Status: planning.** No code yet. This repo holds the goals, decisions and plans so the idea is fully written down before development starts. Part of the [Phosphor suite](https://github.com/The-Cate-Tech/phosphor-suite) by Cate-Tech.
+**How safe is this PC?** Shield looks for missing updates, open doors, known holes and signs of tampering, and tells you what to do about each in plain English. Safe fixes are one click and a password, and most can be taken back. Anything that could do real damage comes with a large warning instead of a button.
 
-## End goal
+For Rocky and RHEL 10. Part of the [Phosphor suite](https://github.com/The-Cate-Tech/phosphor-suite) by Dennis Godowsky, a.k.a. Cate-Tech.
 
-Anyone can see, in plain language, how protected their PC is and which programs talk to the internet, and fix what matters, without fear marketing or a fake score.
+![A finding, with a fix Shield can make](docs/screenshots/finding.png)
 
-## What it will do
+## Install
 
-- Who phoned home: a timeline of which programs opened outbound connections, to where, and when. Share this code with Phosphor's planned network-activity view (and Phosphor Network's monitor), so Phosphor's model test (do Qwen models phone home?) and Shield use one engine.
-- Checklist, not a score. Each item says what it is, why it matters, your current state and the fix. Items:
-  - firewall zone and its open services
-  - SELinux enforcing
-  - Secure Boot
-  - disk encryption (LUKS)
-  - pending security updates
-  - SSH settings (if sshd is on)
-  - listening ports, and which program owns each
-  - automatic updates
-  - screen lock
-- Panic switch: one click moves the firewall to a block-all zone; one click returns it.
-- Plain language for each listening port: "port 8096 is Jellyfin, reachable from your LAN".
+Add the Phosphor repository once. After that, Shield installs and updates like everything else:
 
-## First release (v0.1)
+```bash
+sudo dnf install https://the-cate-tech.github.io/phosphor-packages/phosphor-repo.rpm
+sudo dnf install phosphor-shield
+```
 
-- The checklist (all read through D-Bus or system tools), with fixes through polkit, journaled.
-- Listening ports with owners (ss plus /proc).
-- The panic switch.
+On a server without a desktop, leave the window's libraries out:
 
-See [ROADMAP.md](ROADMAP.md) for what comes after.
+```bash
+sudo dnf install --setopt=install_weak_deps=False phosphor-shield
+```
 
-## How it fits the suite
+## What it checks
 
-Group: **Newcomer rescue**.
-
-- Phosphor (network-activity view, model phone-home tests)
-- Phosphor Network (shared connection monitor)
-- Doctor (SELinux denials)
-- petra-setup (newcomer profile)
-
-Every Phosphor app follows the same rules: zero telemetry, works fully without AI, a local model may only propose and a person approves, GPL-3.0-or-later, RHEL/Rocky 10+ first.
-
-## Where things will live
-
-| What | Where |
+| | Finds, for example |
 |---|---|
-| Settings | `~/.config/phosphor-shield/` |
-| App data and the change journal | `~/.local/share/phosphor-shield/journal.jsonl` |
-| Cache (safe to delete) | `~/.cache/phosphor-shield/` |
-| Phosphor bus socket (off by default) | `$XDG_RUNTIME_DIR/phosphor-shield.sock` (mode 0600) |
-| polkit actions | `io.github.the_cate_tech.PhosphorShield.<job>`, one per job, in `/usr/share/polkit-1/actions/io.github.the_cate_tech.PhosphorShield.policy` |
-| Connection history (later) | `~/.local/share/phosphor-shield/connections.sqlite` |
-| Panic zone | a firewalld zone named `phosphor-panic` |
+| Security updates | fixes from Rocky's own advisories that aren't installed, or a PC that hasn't looked for a week |
+| Known holes | the ones used in attacks now, and ones that have no update yet, from a [list looked over every week](docs/WEEKLY.md) |
+| Waiting for a restart | a fixed kernel that's installed but not running |
+| Firewall \* | off, or letting everything in |
+| Programs the network can reach \* | which program waits on which port, and whether strangers there are a danger |
+| Services you may not need | printing, remote login, file sharing, Bluetooth and others, each with a switch |
+| Remote login (SSH) \* | administrator login, passwords, accounts without one |
+| SELinux, Secure Boot, kernel protections, encryption rules | switched off or weakened |
+| Processor and firmware | weaknesses that aren't covered, firmware updates |
+| Drive encryption, screen lock | whether a stolen or unattended PC gives everything away |
+| Accounts \* | a second administrator in disguise, no password, sudo without a password, automatic login |
+| Software sources and packages | sources and packages nobody signed |
+| Keys and passwords in your files | files others can read, SSH keys without a passphrase |
+| Docker | open to every account or to the network |
+| What starts by itself | the usual tricks to stay after a break-in |
+| Signs of tampering \* | altered system programs, hidden ways to become administrator, programs in temporary folders |
 
-## Identity
+\* Complete only with **Look deeper**, which asks for an administrator's password once. It only reads.
 
-- Command: `phosphor-shield`
-- App ID: `io.github.the_cate_tech.PhosphorShield`
-- Repo: `The-Cate-Tech/phosphor-shield`
+**When Shield can't check something, it says so.** It never calls something fine without looking. There's no score: a number can't tell you what to do.
 
-## Docs
+## Fixes and warnings
 
-| File | What's in it |
-|---|---|
-| [ROADMAP.md](ROADMAP.md) | v0.1 scope, what comes later, milestones |
-| [DECISIONS.md](DECISIONS.md) | Every decision so far, numbered, with the reason |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Stack, parts, paths, how Phosphor connects |
-| [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | What must be decided before code |
-| [LICENSING.md](LICENSING.md) | Licence, every dependency and how it's used |
-| [PRIVACY.md](PRIVACY.md) | Exactly what touches the network, and what never does |
-| [TESTING.md](TESTING.md) | The manual and CI test plan |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | The original planning brief, kept as written |
-| [docs/ICON.md](docs/ICON.md) | Icon spec |
-| [CHANGELOG.md](CHANGELOG.md), [TRADEMARKS.md](TRADEMARKS.md) | History, name and icon rules |
+- **Safe:** Shield shows the exact command, explains every word, and runs it if you say yes. It checks again afterwards. There are 11 kinds, all but the two update ones with undo.
+- **Careful:** something to run yourself, with how to take it back.
+- **Extreme:** it could lock you out, stop the PC from starting or lose data. You see what can go wrong, the way back and the makers' own pages first. The command appears only after you've ticked that you read about it and have a copy of your files. Shield never runs these.
 
-## Licence
+![The warning in front of a step that can do real damage](docs/screenshots/warning.png)
 
-GPL-3.0-or-later. Copyright (C) 2026 Dennis Walter Godowsky. See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
+Something is fine the way it is? Say so, and Shield stops mentioning it. Serious findings always stay.
+
+## In the terminal
+
+```bash
+phosphor-shield scan --deep
+phosphor-shield explain 1
+phosphor-shield fix 1
+```
+
+`phosphor-shield --help` lists the rest: `keep`, `known`, `history`, `undo`, `report`.
+
+## What it isn't
+
+Shield isn't a virus scanner and can't prove that a PC is clean: a good intruder can hide from any program that runs on the same PC. It hasn't had an outside security review. It covers Rocky and RHEL 10, not other systems.
+
+## Privacy
+
+No telemetry, no account. A scan makes no network connection at all: it uses the lists dnf already fetched. See [PRIVACY.md](PRIVACY.md).
+
+## AI assistance
+
+Most of the code and documentation here is written by Claude, an AI assistant made by Anthropic, working to Dennis Godowsky's direction. Commits say so. [TESTING.md](TESTING.md) says what was tested and what wasn't.
+
+## Build it yourself
+
+```bash
+sudo dnf install rust cargo gcc make gtk4-devel libadwaita-devel
+make
+sudo make install
+```
+
+GPL-3.0-or-later. The name and icon: [TRADEMARKS.md](TRADEMARKS.md).

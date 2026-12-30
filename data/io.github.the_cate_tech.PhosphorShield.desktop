@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Phosphor Shield
+GenericName=Security Checkup
+Comment=See how safe this PC is, and what to do about it
+Exec=phosphor-shield
+Icon=io.github.the_cate_tech.PhosphorShield
+Terminal=false
+Categories=System;Security;
+Keywords=security;safe;vulnerability;cve;firewall;privacy;ports;updates;hardening;selinux;password;checkup;audit;
+StartupNotify=true
+StartupWMClass=io.github.the_cate_tech.PhosphorShield

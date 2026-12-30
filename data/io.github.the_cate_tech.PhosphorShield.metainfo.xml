@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.the_cate_tech.PhosphorShield</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Phosphor Shield</name>
+  <summary>See how safe your PC is</summary>
+  <developer id="io.github.the_cate_tech">
+    <name>Dennis Godowsky (Cate-Tech)</name>
+  </developer>
+  <description>
+    <p>
+      How safe is this PC? Shield looks for missing security updates, open doors, known holes and
+      signs of tampering, and tells you what to do about each in plain English.
+    </p>
+    <ul>
+      <li>22 checks, from the firewall and remote login to SELinux, accounts, keys and software sources</li>
+      <li>Known holes that attackers use now, from a list looked over every week</li>
+      <li>Asks "Do you use this?" about services in the background, with a switch for each</li>
+      <li>Safe fixes show the exact command first, are checked afterwards, and can mostly be taken back</li>
+      <li>Steps that could do real damage come with a large warning and pages to read first; Shield never runs them</li>
+      <li>Says so when it couldn't check something, instead of calling it fine</li>
+      <li>Works in the terminal too, without a desktop and over SSH: phosphor-shield scan</li>
+    </ul>
+    <p>
+      A scan only reads and makes no network connection. No account, no telemetry. Shield isn't a
+      virus scanner and can't prove that a PC is clean.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.the_cate_tech.PhosphorShield.desktop</launchable>
+  <provides>
+    <binary>phosphor-shield</binary>
+  </provides>
+  <url type="homepage">https://github.com/The-Cate-Tech/phosphor-shield</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/phosphor-shield/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/phosphor-shield</url>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A known hole, in plain English, with a safe fix</caption>
+      <image type="source" width="1060" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-shield/main/docs/screenshots/finding.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A step that can do real damage comes with its warning first</caption>
+      <image type="source" width="1060" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-shield/main/docs/screenshots/warning.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0b5</color>
+    <color type="primary" scheme_preference="dark">#17613c</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-12-30">
+      <description>
+        <p>First release: 22 checks, 11 kinds of fixes with undo, large warnings in front of dangerous steps, and a list of known holes that's looked over every week.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/shield-checks", "crates/phosphor-shield", "crates/phosphor-shield-helper"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Dennis Walter Godowsky"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/The-Cate-Tech/phosphor-shield"
+rust-version = "1.92"
+
+[workspace.dependencies]
+shield-checks = { path = "crates/shield-checks", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

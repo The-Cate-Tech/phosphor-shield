@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!--
+  Phosphor Shield's helper: one action per job. pkexec picks the action by the
+  program and its first argument (exec.argv1). Every one needs an administrator's
+  password. Only looking keeps the permission for a few minutes; each change asks again.
+-->
+<policyconfig>
+  <vendor>Cate-Tech</vendor>
+  <vendor_url>https://github.com/The-Cate-Tech/phosphor-shield</vendor_url>
+  <icon_name>io.github.the_cate_tech.PhosphorShield</icon_name>
+  <action id="io.github.the_cate_tech.PhosphorShield.look-for-updates">
+    <description>Look for updates</description>
+    <message>Phosphor Shield needs your permission to look for updates.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">look-for-updates</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.install-security-updates">
+    <description>Install security updates</description>
+    <message>Phosphor Shield needs your permission to install security updates.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">install-security-updates</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.firewall-on">
+    <description>Switch the firewall on</description>
+    <message>Phosphor Shield needs your permission to switch the firewall on.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">firewall-on</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.close-firewall">
+    <description>Close an opening in the firewall</description>
+    <message>Phosphor Shield needs your permission to close an opening in the firewall.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">close-firewall</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.service-off">
+    <description>Switch a background service off</description>
+    <message>Phosphor Shield needs your permission to switch a background service off.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">service-off</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.enforce-selinux">
+    <description>Switch SELinux protection on</description>
+    <message>Phosphor Shield needs your permission to switch SELinux protection on.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">enforce-selinux</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.kernel-switch">
+    <description>Switch a kernel protection on</description>
+    <message>Phosphor Shield needs your permission to switch a kernel protection on.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">kernel-switch</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.strong-crypto">
+    <description>Refuse old encryption</description>
+    <message>Phosphor Shield needs your permission to refuse old, breakable encryption.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">strong-crypto</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.disable-repo">
+    <description>Stop using a software source</description>
+    <message>Phosphor Shield needs your permission to stop using a software source.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">disable-repo</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.undo">
+    <description>Take back a change</description>
+    <message>Phosphor Shield needs your permission to take back a change it made.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">undo</annotate>
+  </action>
+  <action id="io.github.the_cate_tech.PhosphorShield.read-deep">
+    <description>Look at settings only an administrator can read</description>
+    <message>Phosphor Shield needs your permission to look deeper. This only reads.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/phosphor-shield-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">read-deep</annotate>
+  </action>
+</policyconfig>
