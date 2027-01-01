@@ -15,6 +15,7 @@ An app that can be used this way installs one file in `/usr/share/phosphor/tools
 | `call` | Command to run a tool. Add the tool's name, without the prefix, and its arguments as one JSON object |
 | `asks_user` | Tools that wait for a person. Don't put a short time limit on these |
 | `switch_on` | What the user types to allow it. Off until then |
+| `guide` | A manual for people and models: `##` a section, `###` a question, then an answer that stands alone |
 
 ## Using it
 

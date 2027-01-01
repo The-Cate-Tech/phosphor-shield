@@ -54,6 +54,12 @@ pub fn known(w: &Rc<Window>) {
         r.append(&row(&x.title, &format!("{}. Added {}", x.cves.join(", "), x.added)));
     }
     b.append(&r);
+    b.append(&text("HIDDEN PARTS IN APPS", "section"));
+    let r = rows();
+    for c in &l.components {
+        r.append(&row(&c.title.replace(" here still has", " had"), &format!("{}. Added {}", c.app, c.added)));
+    }
+    b.append(&r);
     b.append(&text("Every other hole that Rocky has fixed is covered by the check for security updates.", "caption dim-label"));
     d.present(Some(&w.win));
 }

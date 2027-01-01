@@ -7,5 +7,6 @@
   "schema": ["/usr/bin/phosphor-shield", "--tool-schema"],
   "call": ["/usr/bin/phosphor-shield", "call"],
   "asks_user": ["fix"],
-  "switch_on": "phosphor-shield link on"
+  "switch_on": "phosphor-shield link on",
+  "guide": "/usr/share/phosphor/guides/phosphor-shield.md"
 }

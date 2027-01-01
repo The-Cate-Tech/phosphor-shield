@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2027-01-01
 
+- **New: apps nobody updates.** AppImages, programs in `/opt`, `/usr/local` and your home folder, and packages that none of your software sources has. Updates never reach these, so a hole in one stays open until you remember it.
+- **New: hidden parts in apps.** Shield looks for known parts that an app brought along without telling people. The first one is Umber Finch, the device check in Claude Desktop (December 2026). It keeps three things apart: the part is in the app now, there are traces that it was at work, and nothing was found. Nothing found isn't proof that it didn't run, and Shield says so.
+- **KDE Plasma:** Shield sees whether the screen locks by itself and can fix that, with undo. It notices when SDDM or the Plasma Login Manager logs someone in without a password. Only the login screen that's in use counts, also on GNOME.
+- **A guide** for people and for Phosphor Local AI, installed in `/usr/share/phosphor/guides/`.
+- The list of known holes was looked over: nothing new for it, and Rocky still has no fix for rsyslog's CVE-2026-151656 (RootRelic).
 - **Check for updates gives a real answer.** It asked `dnf`, which silently skips the signed Phosphor repository when an ordinary account runs it, and then said "the newest". It now asks the system's package service (PackageKit, the one behind GNOME Software and KDE Discover) first and dnf only where that isn't running, and it never calls a skipped repository "the newest". With an update waiting it opens Discover on KDE and GNOME Software elsewhere.
 
 ## 0.1.0 — 2026-12-30

@@ -8,18 +8,23 @@ Anyone can see, in plain language, how protected their PC is and which programs 
 
 22 checks, 11 kinds of fixes with undo where that's possible, warnings in front of extreme steps, the watchlist, look deeper, history, a redacted report, a window and a terminal mode, the connector for Phosphor Local AI. RPM for Rocky/RHEL 10.
 
+## Done: 0.2.0 (2027-01-01)
+
+Apps nobody updates, hidden parts in apps (known cases), KDE Plasma's screen lock and login screen, the guide for Local AI, and the update check through PackageKit.
+
 ## Every week
 
 The watchlist ([docs/WEEKLY.md](docs/WEEKLY.md)), as a point release.
 
-## 0.2
+## 0.3
 
 - A reminder for a monthly checkup that shows only what changed.
 - The panic switch, once its question is answered.
-- More checks: Flatpak permissions and updates, AppImages and add-ons that get no updates, unused accounts, USB devices, automatic updates, other people's SSH keys in `authorized_keys`, Podman containers.
+- More checks: Flatpak permissions and updates, browser add-ons, unused accounts, USB devices, automatic updates, other people's SSH keys in `authorized_keys`, Podman containers.
 - Reading a service's last use, where systemd knows it.
-- **What's inside your apps, part 1: known cases.** The watchlist learns a second kind of entry: a component that an app shipped without telling people, found by its file names and by text inside the app's files. Each entry names its source, the maker's own statement and the first clean version. First entry: Umber Finch in Claude Desktop (December 2026). The result keeps three things apart: the code is installed, there are traces that it ran, and nothing was found. "Nothing found" is never shown as proof that it didn't run.
-- Apps that dnf and Flatpak don't manage (in `/usr/local`, `/opt` or the home folder), because nobody updates those.
+- "That's fine" for apps nobody updates covers the whole list, so a new one isn't mentioned later. It should come back when the list grows.
+- The check for security updates runs `dnf -q`, which hides that a source was left out (found while building 0.2.0, D27). It should say so.
+- Hidden parts: look inside an AppImage that isn't running.
 
 ## Later
 

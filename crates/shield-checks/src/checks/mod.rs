@@ -3,6 +3,8 @@
 //! The checks. Each one looks at a single part of the PC and only reads.
 
 pub mod accounts;
+pub mod apps;
+pub mod components;
 pub mod containers;
 pub mod network;
 pub mod secrets;
@@ -44,7 +46,7 @@ const fn check(id: &'static str, title: &'static str, fine: &'static str, deeper
     Check { id, title, fine, deeper, run }
 }
 
-pub const CHECKS: [Check; 22] = [
+pub const CHECKS: [Check; 24] = [
     check("updates", "Security updates", "None are waiting", false, updates::run),
     check("known", "Known holes on Shield's list", "None of them are on this PC", false, watchlist::run),
     check("restart", "Waiting for a restart", "The newest kernel is running", false, updates::restart),
@@ -63,6 +65,8 @@ pub const CHECKS: [Check; 22] = [
     check("accounts", "Accounts and passwords", "In order", true, accounts::run),
     check("sources", "Software sources", "Every one is signed", false, sources::run),
     check("packages", "Unsigned software", "Every package is signed", false, sources::packages),
+    check("unmanaged", "Apps nobody updates", "Everything Shield knows to look at gets updates", false, apps::run),
+    check("hidden", "Hidden parts in apps", "None of the known ones. That's no proof that one never ran", false, components::run),
     check("secrets", "Keys and passwords in your files", "Only you can read them", false, secrets::run),
     check("containers", "Docker", "Only administrators control it", false, containers::run),
     check("startup", "What starts by itself", "Nothing suspicious", false, startup::run),

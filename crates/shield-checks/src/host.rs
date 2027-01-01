@@ -48,6 +48,8 @@ impl std::fmt::Display for Fail {
 pub trait Host: Send + Sync {
     fn run(&self, argv: &[&str]) -> Result<Out, Fail>;
     fn read(&self, path: &str) -> Option<String>;
+    /// Is this text somewhere in the file, however big it is? `None`: it can't be read.
+    fn holds(&self, path: &str, text: &str) -> Option<bool>;
     /// Names in a folder. `None`: it isn't there or can't be read.
     fn list(&self, path: &str) -> Option<Vec<String>>;
     fn link(&self, path: &str) -> Option<String>;
@@ -137,6 +139,26 @@ impl Host for Real {
         let mut b = Vec::new();
         std::fs::File::open(path).ok()?.take(MOST as u64).read_to_end(&mut b).ok()?;
         Some(String::from_utf8_lossy(&b).into_owned())
+    }
+    fn holds(&self, path: &str, text: &str) -> Option<bool> {
+        // Opening a pipe would wait for ever.
+        std::fs::metadata(path).ok().filter(|m| m.is_file())?;
+        let mut f = std::fs::File::open(path).ok()?;
+        let find = regex::bytes::Regex::new(&regex::escape(text)).ok()?;
+        // Each piece keeps the end of the last one, so that a word across the border is found.
+        let (mut buf, mut kept) = (vec![0u8; 1 << 20], 0);
+        loop {
+            let n = f.read(&mut buf[kept..]).ok()?;
+            if n == 0 {
+                return Some(false);
+            }
+            let end = kept + n;
+            if find.is_match(&buf[..end]) {
+                return Some(true);
+            }
+            kept = text.len().saturating_sub(1).min(end);
+            buf.copy_within(end - kept..end, 0);
+        }
     }
     fn list(&self, path: &str) -> Option<Vec<String>> {
         let mut v: Vec<String> = std::fs::read_dir(path).ok()?.flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
@@ -235,6 +257,9 @@ impl Host for Fake {
     fn read(&self, path: &str) -> Option<String> {
         self.files.get(path).cloned()
     }
+    fn holds(&self, path: &str, text: &str) -> Option<bool> {
+        self.files.get(path).map(|t| t.contains(text))
+    }
     fn list(&self, path: &str) -> Option<Vec<String>> {
         let p = format!("{}/", path.trim_end_matches('/'));
         let mut v: Vec<String> = self.paths().filter_map(|f| f.strip_prefix(&p)).map(|r| r.split('/').next().unwrap().to_string()).collect();
@@ -288,6 +313,23 @@ mod tests {
         let t = Instant::now();
         let _ = run_for(&["sh", "-c", "sleep 30 & echo hi"], Duration::from_secs(2));
         assert!(t.elapsed() < Duration::from_secs(8));
+    }
+
+    #[test]
+    fn a_word_across_two_pieces_is_found() {
+        let p = std::env::temp_dir().join(format!("shield-holds-{}", std::process::id()));
+        let name = p.to_string_lossy().into_owned();
+        for start in [0, (1 << 20) - 4, (2 << 20) - 9, 3_000_000] {
+            let mut b = vec![b'u'; start];
+            b.extend(b"umber-finch.bin");
+            b.extend(vec![0u8; 50]);
+            std::fs::write(&p, &b).unwrap();
+            assert_eq!(Real.holds(&name, "umber-finch.bin"), Some(true), "{start}");
+            assert_eq!(Real.holds(&name, "umber-finch.bit"), Some(false), "{start}");
+        }
+        std::fs::remove_file(&p).unwrap();
+        assert_eq!(Real.holds(&name, "x"), None);
+        assert_eq!(Real.holds("/proc", "x"), None);
     }
 
     #[test]

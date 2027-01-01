@@ -38,4 +38,22 @@ New **kinds** of checks, for settings rather than versions, are code in `crates/
 | `needs` | All must be true too: `installed`, `unit_on`, or a `line` in a file |
 | `by_hand` | Steps: `why`, `command`, `risk` (`safe`, `careful`, `extreme`), `danger`, `undo`, `read` |
 
+## A hidden part
+
+`components` in the same file: something an app brought along without telling people, found by text inside the app. Add one only when outsiders found it **and** there's a page of the maker's to link.
+
+| Key | Meaning |
+|---|---|
+| `id`, `added`, `app` | Its name, the day, and the app as people know it |
+| `names` | Words in small letters. A folder or program with one in its name is this app |
+| `file`, `text` | Which file in the app to look in, and the text that gives the part away. Whole names, not a short word: "umber" is also in "number" |
+| `title`, `what`, `clean` | What it is, what the maker says, and which versions no longer have it |
+| `settings`, `traces` | The app's settings folder, and files or log lines that show it was at work, each with what it `means`. Say when only outsiders explain it that way |
+| `traces_title`, `traces_what` | The words for a PC that only has traces |
+| `maker`, `read` | The maker's own statement, and who found it. Both are needed |
+
+Every week: has the maker said more, or has a newer version brought it back?
+
+## Steps
+
 Two rules for steps: an `extreme` one needs what can go wrong, the way back and the maker's page. And a rule can never make Shield run something; it can only explain.

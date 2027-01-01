@@ -481,6 +481,11 @@ fn cmd_known() -> Result<u8, String> {
         println!("\n  {}  {}", p.level(r.level.unwrap_or(Level::Problem)), p.bold(&r.title));
         println!("  {}", p.dim(&format!("{}. Added {}", r.cves.join(", "), r.added)));
     }
+    println!("\n{}", p.bold("Hidden parts in apps"));
+    for c in &l.components {
+        println!("\n  {}", p.bold(&c.title.replace(" here still has", " had")));
+        println!("  {}", p.dim(&format!("{}. Added {}", c.app, c.added)));
+    }
     println!();
     p.wrap(
         "Shield says something in a scan only if this PC has one of them. All other holes that Rocky has fixed show up under Security updates.",

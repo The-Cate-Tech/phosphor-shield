@@ -110,3 +110,22 @@ firewalld and fwupd are only suggested by the RPM. As recommended packages they'
 ### D25. Check for updates asks PackageKit first (2026-12-30)
 
 The suite's rule since 2026-12-30; the evidence and the options that were turned down are in SOFTWARE-MANAGERS.md in The-Cate-Tech/phosphor-packages. Found with Phosphor Mic on Rocky 10.3: `dnf check-update` run by an ordinary account skips a signed repository (the key isn't in that account's dnf cache and `--assumeno` declines it) and still exits with 0, so the button said "the newest" with an update waiting. PackageKit, the service behind GNOME Software and KDE Discover, holds the key and answers correctly for any account, whichever repository the package came from. So: `pkcon -p get-updates` first; dnf only where that can't be asked, and a repository dnf skipped is reported as "couldn't check". Never `-y`, never a key accepted, nothing installed, no forced refresh (it can ask for a password). The answer is as fresh as PackageKit's cache. To install, the button opens Discover on KDE and GNOME Software elsewhere. Known gap: Fedora Workstation 44 and later, where GNOME Software no longer uses PackageKit; nothing was tested on Fedora.
+
+### D26. Hidden parts in apps: known ones, from both sides, and three answers (2027-01-01)
+
+Dennis's idea, after outsiders found Umber Finch, a device check in Claude Desktop that people hadn't been told about.
+
+- **Shield looks for text inside the app's file, never at the version.** The same part was removed from several channels at different numbers: 19.56994 still had it and 19.39161.8 didn't, so a version can't tell.
+- **Three answers:** it's in the app now (a weak spot), there are traces that it was at work (good to know), nothing found. The last one always says that it's no proof.
+- **Both sides, always.** An entry needs the maker's own statement and at least one outside source; a test refuses it otherwise. What only outsiders say is marked as theirs.
+- **No removing.** Shield doesn't change other people's programs. It says which versions are clean.
+- **Claude, made by Anthropic, wrote the entry about Anthropic's app.** The README says so, and the entry gets the same level and the same rules as any other will.
+- A word in a chat or a log of something else isn't a trace: the log line has to begin the way the app's own lines do. The folder, program or launcher must carry the app's name, so an editor that holds the word isn't accused.
+
+### D27. Apps nobody updates are good to know, not a weak spot (2027-01-01)
+
+Nearly every PC has some, and many update themselves, which Shield can't see. So it lists them, says that, and nothing more. Packages come from `dnf repoquery --extras`, without the network. Two traps, tested on Rocky 10.3: "installed from a file" alone is no sign, since the Phosphor repository's own setup package is installed that way and does get updates; and when dnf can't read one source's list, it leaves that source out, ends with 0, and everything from it looks lost. With `-q` it doesn't even say so. So Shield runs it without `-q`, and on "Ignoring repositories" says that it couldn't check. Programs in `/opt` count only if no package owns the folder or what's in it: DaVinci Resolve does, Google Chrome's package doesn't.
+
+### D28. KDE Plasma counts the same as GNOME (2027-01-01)
+
+Dennis's rule for the suite since 2026-12-31. The screen lock is read from KDE's own file, without a tool that may be missing; without a line there, KDE locks after five minutes, so that's fine. The fix writes two settings with `kwriteconfig6` and asks KDE's lock to read them again over D-Bus. Undo removes a setting that wasn't there before instead of writing a guess. For automatic login, `display-manager.service` says which login screen is in use, and only that one's files count.

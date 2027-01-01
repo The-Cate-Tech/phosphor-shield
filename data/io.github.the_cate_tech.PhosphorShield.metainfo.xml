@@ -14,8 +14,9 @@
       signs of tampering, and tells you what to do about each in plain English.
     </p>
     <ul>
-      <li>22 checks, from the firewall and remote login to SELinux, accounts, keys and software sources</li>
+      <li>24 checks, from the firewall and remote login to SELinux, accounts, keys and software sources</li>
       <li>Known holes that attackers use now, from a list looked over every week</li>
+      <li>Finds apps that no update reaches, and known hidden parts that an app brought along without telling you</li>
       <li>Asks "Do you use this?" about services in the background, with a switch for each</li>
       <li>Safe fixes show the exact command first, are checked afterwards, and can mostly be taken back</li>
       <li>Steps that could do real damage come with a large warning and pages to read first; Shield never runs them</li>
@@ -58,6 +59,17 @@
     <color type="primary" scheme_preference="dark">#17613c</color>
   </branding>
   <releases>
+    <release version="0.2.0" date="2027-01-01">
+      <description>
+        <p>Two new checks, and KDE Plasma gets the same care as GNOME.</p>
+        <ul>
+          <li>Apps nobody updates: AppImages, programs and packages that no software source looks after</li>
+          <li>Hidden parts in apps: known ones that an app brought along without telling people, such as the device check in Claude Desktop</li>
+          <li>On KDE Plasma, Shield now sees whether the screen locks and can fix it, and notices a login without a password</li>
+          <li>Check for updates gives the real answer, and opens Discover on KDE</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-30">
       <description>
         <p>First release: 22 checks, 11 kinds of fixes with undo, large warnings in front of dangerous steps, and a list of known holes that's looked over every week.</p>

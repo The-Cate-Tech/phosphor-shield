@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": [
     {
       "id": "kernel-bpf-reuseport",
@@ -42,7 +42,7 @@
       "id": "rsyslog-emergency-broadcast",
       "added": "2026-12-30",
       "title": "Anyone with an account here can become administrator (rsyslog)",
-      "what": "rsyslog writes the system's log to files. The way it sends emergency messages to every terminal has a mistake that lets any account on this PC become administrator. Rocky had no fixed version when this was written, so installing updates doesn't help yet. No attacks were known.",
+      "what": "rsyslog writes the system's log to files. The way it sends emergency messages to every terminal has a mistake that lets any account on this PC become administrator. It's also called RootRelic. Rocky had no fixed version on January 1, 2027, so installing updates doesn't help yet. No attacks were known.",
       "level": "problem",
       "cves": ["CVE-2026-151656"],
       "package": "rsyslog",
@@ -73,6 +73,57 @@
       "needs": [{ "unit_on": "sssd.service" }, { "installed": "sssd-idp" }],
       "advisory": "RLSA-2026:120002",
       "read": ["https://access.redhat.com/security/cve/CVE-2026-146567"]
+    }
+  ],
+  "components": [
+    {
+      "id": "umber-finch",
+      "added": "2027-01-01",
+      "app": "Claude Desktop",
+      "names": [
+        "claude"
+      ],
+      "file": "app.asar",
+      "text": "umber-finch.bin",
+      "title": "Claude Desktop here still has a hidden device check in it (Umber Finch)",
+      "what": "In December 2026, Claude Desktop came with a scrambled part that could send details about a PC to its maker, Anthropic: hashed machine numbers, hardware, security settings, and the kind of network. People weren't told; outsiders found it. Anthropic says it was a test against fraud on fewer than 10% of personal accounts, that it read no chats or files, and that it's switched off for everyone. Finding the part here doesn't mean that it ran.",
+      "clean": "Anthropic removed it in versions 20.3155.2 (stable), 20.9373.0 (latest) and 19.39161.8 (staggered).",
+      "settings": "~/.config/Claude",
+      "traces": [
+        {
+          "file": {
+            "path": "~/.config/Claude/umber-finch.json",
+            "means": "the app asked for permission to run the check. Anthropic says this comes before anything is collected"
+          }
+        },
+        {
+          "file": {
+            "path": "~/.config/Claude/umber-finch-2.json",
+            "means": "the check started, as outsiders read it. Anthropic's page doesn't explain this file"
+          }
+        },
+        {
+          "file": {
+            "path": "~/.config/Claude/umber-finch-3.json",
+            "means": "a report was sent and accepted, as outsiders read it. Anthropic's page doesn't explain this file"
+          }
+        },
+        {
+          "line": {
+            "folder": "~/.config/Claude/logs",
+            "ending": ".log",
+            "pattern": "^20[0-9-]+ [0-9:.,]+ \\[[a-z]+\\]\\s+\\[umber-finch\\] worker forked",
+            "means": "the check started"
+          }
+        }
+      ],
+      "traces_title": "Traces of Claude Desktop's hidden device check (Umber Finch)",
+      "traces_what": "These files and lines are left from the device check in Claude Desktop in December 2026. Each one says below what it means. There's nothing to clean up: the check is switched off, and deleting the files doesn't take back anything that was sent.",
+      "maker": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "read": [
+        "https://computingforgeeks.com/claude-desktop-umber-finch-linux/",
+        "https://linuxundich.de/en/claude-desktop-linux-umber-finch/"
+      ]
     }
   ]
 }

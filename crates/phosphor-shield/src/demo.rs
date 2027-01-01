@@ -61,6 +61,7 @@ pub fn pc() -> Fake {
         .cmd("systemctl show --no-pager -p Id -- systemd-journald.service", 0, "Id=systemd-journald.service")
         .cmd("systemctl is-active firewalld.service", 0, "active")
         .cmd("ss -tulnHe", 0, "tcp LISTEN 0 128 0.0.0.0:22 0.0.0.0:* ino:1 sk:1 cgroup:/system.slice/sshd.service <->\ntcp LISTEN 0 4096 *:11434 *:* ino:2 sk:2 cgroup:/system.slice/ollama.service <->\n")
+        .cmd("dnf -C repoquery --extras --qf %{name}\t%{from_repo}", 0, "")
         .cmd("getenforce", 0, "Enforcing")
         .cmd("mokutil --sb-state", 0, "SecureBoot disabled")
         .cmd("fwupdmgr get-updates --json --no-metadata-check --no-unreported-check", 2, "{\"Error\":{\"Message\":\"No updatable devices\"}}")

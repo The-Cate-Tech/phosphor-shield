@@ -37,6 +37,8 @@ pub enum Job {
     },
     // As you, without a password.
     LockScreen,
+    /// The same on KDE Plasma.
+    LockScreenKde,
     MakePrivate {
         path: String,
     },
@@ -130,6 +132,7 @@ impl Job {
             Job::StrongCrypto => "strong-crypto",
             Job::DisableRepo { .. } => "disable-repo",
             Job::LockScreen => "lock-screen",
+            Job::LockScreenKde => "lock-screen-kde",
             Job::MakePrivate { .. } => "make-private",
         }
     }
@@ -258,6 +261,33 @@ impl Job {
                 vec![
                     set("org.gnome.desktop.screensaver", "lock-enabled", "true", "ask for your password after the screen went dark"),
                     set("org.gnome.desktop.session", "idle-delay", "300", "seconds without a key or the mouse until it goes dark"),
+                ]
+            }
+            Job::LockScreenKde => {
+                let set = |key: &str, about: &str, v: &str, new: &str| {
+                    p(&[
+                        ("kwriteconfig6", "changes KDE's settings"),
+                        ("--file", "in this file:"),
+                        ("kscreenlockerrc", "the screen lock's"),
+                        ("--group", "in this part:"),
+                        ("Daemon", "the lock itself"),
+                        ("--key", "this setting:"),
+                        (key, about),
+                        (v, new),
+                    ])
+                };
+                vec![
+                    set("Autolock", "lock by itself", "true", "yes"),
+                    set("Timeout", "minutes without a key or the mouse until it locks", "5", "five"),
+                    p(&[
+                        ("busctl", "talks to programs that are running"),
+                        ("--user", "yours, not the system's"),
+                        ("call", "ask one to do something:"),
+                        ("org.freedesktop.ScreenSaver", "KDE's screen lock"),
+                        ("/ScreenSaver", "its only part"),
+                        ("org.kde.screensaver", "its own commands"),
+                        ("configure", "read the settings again"),
+                    ]),
                 ]
             }
             Job::MakePrivate { path } => vec![p(&[
@@ -395,6 +425,11 @@ impl Job {
                 get(&["gsettings", "get", "org.gnome.desktop.screensaver", "lock-enabled"]),
                 get(&["gsettings", "get", "org.gnome.desktop.session", "idle-delay"]).trim_start_matches("uint32 ").to_string(),
             ],
+            // `-`: not set, so KDE's own default counted.
+            Job::LockScreenKde => ["Autolock", "Timeout"]
+                .iter()
+                .map(|k| crate::checks::accounts::own_lock_setting(h, k).filter(|v| plain(v, ".")).unwrap_or_else(|| "-".into()))
+                .collect(),
             Job::MakePrivate { path } => h.mode(path).map(|m| format!("{:o}", m & 0o7777)).into_iter().collect(),
             _ => vec![],
         }
@@ -518,6 +553,18 @@ impl Record {
                 c(&["gsettings", "set", "org.gnome.desktop.screensaver", "lock-enabled", first]),
                 c(&["gsettings", "set", "org.gnome.desktop.session", "idle-delay", self.before.get(1)?]),
             ],
+            Job::LockScreenKde => {
+                let back = |k: &str, v: &str| {
+                    let mut w = vec!["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Daemon", "--key", k];
+                    w.extend(if v == "-" { ["--delete", ""] } else { ["--", v] });
+                    c(&w)
+                };
+                vec![
+                    back("Autolock", first),
+                    back("Timeout", self.before.get(1)?),
+                    c(&["busctl", "--user", "call", "org.freedesktop.ScreenSaver", "/ScreenSaver", "org.kde.screensaver", "configure"]),
+                ]
+            }
             Job::MakePrivate { path } => vec![c(&["chmod", first, path])],
             _ => return None,
         };
@@ -581,6 +628,7 @@ mod tests {
             Job::StrongCrypto,
             Job::DisableRepo { repo: s("epel") },
             Job::LockScreen,
+            Job::LockScreenKde,
             Job::MakePrivate { path: s("/home/sam/.ssh/id_ed25519") },
         ];
         v.extend(SERVICES.iter().map(|x| Job::ServiceOff { service: s(x.key), units: x.units.iter().map(|u| s(u)).collect() }));
@@ -687,6 +735,8 @@ mod tests {
         assert_eq!(r(Job::StrongCrypto, &["--x"]), None);
         assert_eq!(r(Job::KernelSwitch { key: "kernel.kptr_restrict".into() }, &["0"]).unwrap(), [["sysctl", "-w", "kernel.kptr_restrict=0"]]);
         assert_eq!(r(Job::InstallSecurityUpdates, &[]), None);
+        let kde = r(Job::LockScreenKde, &["false", "-"]).unwrap();
+        assert!(kde[0].ends_with(&["--".into(), "false".into()]) && kde[1].ends_with(&["--delete".into(), "".into()]) && kde.len() == 3);
     }
 
     #[test]

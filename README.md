@@ -41,6 +41,8 @@ sudo dnf install --setopt=install_weak_deps=False phosphor-shield
 | Software sources and packages | sources and packages nobody signed |
 | Keys and passwords in your files | files others can read, SSH keys without a passphrase |
 | Docker | open to every account or to the network |
+| Apps nobody updates | AppImages, programs in `/opt`, `/usr/local` or your home folder, and packages that none of your software sources has |
+| Hidden parts in apps | known parts that an app brought along without telling people, from [the same list](docs/WEEKLY.md#a-hidden-part). It says whether the part is there now and whether there are traces that it ran. Finding nothing is no proof that it didn't |
 | What starts by itself | the usual tricks to stay after a break-in |
 | Signs of tampering \* | altered system programs, hidden ways to become administrator, programs in temporary folders |
 
@@ -50,7 +52,7 @@ sudo dnf install --setopt=install_weak_deps=False phosphor-shield
 
 ## Fixes and warnings
 
-- **Safe:** Shield shows the exact command, explains every word, and runs it if you say yes. It checks again afterwards. There are 11 kinds, all but the two update ones with undo.
+- **Safe:** Shield shows the exact command, explains every word, and runs it if you say yes. It checks again afterwards. There are 12 kinds, all but the two update ones with undo.
 - **Careful:** something to run yourself, with how to take it back.
 - **Extreme:** it could lock you out, stop the PC from starting or lose data. You see what can go wrong, the way back and the makers' own pages first. The command appears only after you've ticked that you read about it and have a copy of your files. Shield never runs these.
 
@@ -72,6 +74,8 @@ phosphor-shield fix 1
 
 Shield isn't a virus scanner and can't prove that a PC is clean: a good intruder can hide from any program that runs on the same PC. It hasn't had an outside security review. It covers Rocky and RHEL 10, not other systems.
 
+It can find a hidden part that somebody has already exposed. It can't find the next one, read scrambled code or say what it does. It looks for apps in the usual places, and can't look inside an AppImage that isn't running.
+
 ## Privacy
 
 No telemetry, no account. A scan makes no network connection at all: it uses the lists dnf already fetched. See [PRIVACY.md](PRIVACY.md).
@@ -79,6 +83,8 @@ No telemetry, no account. A scan makes no network connection at all: it uses the
 ## AI assistance
 
 Most of the code and documentation here is written by Claude, an AI assistant made by Anthropic, working to Dennis Godowsky's direction. Commits say so. [TESTING.md](TESTING.md) says what was tested and what wasn't.
+
+The first entry under hidden parts is about Anthropic's own app, and Claude wrote it. So it follows the rule for every entry: the maker's statement and outsiders' findings are both linked, and a test checks that they are. Read them and judge for yourself.
 
 The policy for the whole suite: [AI-POLICY.md](AI-POLICY.md).
 

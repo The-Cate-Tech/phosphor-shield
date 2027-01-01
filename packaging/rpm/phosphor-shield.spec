@@ -3,7 +3,7 @@
 #
 # RPM for RHEL 10 / Rocky 10 / AlmaLinux 10. Built offline from the vendored
 # tarball, which carries this spec:
-#   rpmbuild -ta phosphor-shield-0.1.0-vendored.tar.gz
+#   rpmbuild -ta phosphor-shield-0.2.0-vendored.tar.gz
 %global debug_package %{nil}
 %global app_id io.github.the_cate_tech.PhosphorShield
 # The window's libraries are recommended, not required (D19): on a server without a
@@ -11,7 +11,7 @@
 %global __requires_exclude_from ^%{_libexecdir}/phosphor-shield-window$
 
 Name:           phosphor-shield
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Checks how safe a PC is and says what to do about it
 # The programs also contain Rust crates under these licences; see THIRD-PARTY.md.
@@ -86,10 +86,18 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{app_id}.meta
 %dir %{_datadir}/phosphor
 %dir %{_datadir}/phosphor/tools
 %{_datadir}/phosphor/tools/phosphor-shield.json
+# What people and Local AI read about Shield.
+%dir %{_datadir}/phosphor/guides
+%{_datadir}/phosphor/guides/phosphor-shield.md
 %{_mandir}/man1/phosphor-shield.1*
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 %dir %{_sharedstatedir}/phosphor-shield
 
 %changelog
+* Fri Jan 01 2027 Dennis Walter Godowsky - 0.2.0-1
+- New checks: apps nobody updates, and hidden parts in apps
+- Reads and fixes the screen lock on KDE Plasma, and sees SDDM's automatic login
+- The update check asks PackageKit first
+
 * Wed Dec 30 2026 Dennis Walter Godowsky - 0.1.0-1
 - First release

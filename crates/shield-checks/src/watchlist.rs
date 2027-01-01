@@ -18,6 +18,43 @@ pub struct Watchlist {
     pub format: u32,
     pub date: String,
     pub rules: Vec<Rule>,
+    /// Parts that an app brought along without telling people (D26).
+    #[serde(default)]
+    pub components: Vec<Component>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Component {
+    pub id: String,
+    pub added: String,
+    pub app: String,
+    /// Small letters. A folder or program with one of these in its name is this app.
+    pub names: Vec<String>,
+    /// The file in the app to look in, and the text that gives the part away.
+    pub file: String,
+    pub text: String,
+    pub title: String,
+    pub what: String,
+    /// Which versions no longer have it, as a sentence. Shield looks for the text, never at
+    /// the version: higher numbers from another channel can still have the part.
+    pub clean: String,
+    /// The app's settings folder.
+    pub settings: String,
+    pub traces: Vec<Trace>,
+    pub traces_title: String,
+    pub traces_what: String,
+    /// The maker's own statement.
+    pub maker: String,
+    /// What others found out.
+    pub read: Vec<String>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum Trace {
+    File { path: String, means: String },
+    Line { folder: String, ending: String, pattern: String, means: String },
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -226,6 +263,32 @@ mod tests {
                 }
             }
             r.by_hand.iter().for_each(crate::checks::testing::fair_warning);
+        }
+    }
+
+    #[test]
+    fn the_hidden_parts_are_in_order() {
+        let w = list();
+        let mut ids = std::collections::HashSet::new();
+        for c in &w.components {
+            let id = &c.id;
+            assert!(ids.insert(id) && crate::slug(id) == *id, "{id}");
+            assert!(day(&c.added).is_some_and(|d| d <= day(&w.date).unwrap()), "{id}: added");
+            assert!(!c.names.is_empty() && c.names.iter().all(|n| n.len() > 3 && *n == n.to_lowercase()), "{id}: names");
+            assert!(c.text.len() > 8 && !c.file.contains('/'), "{id}: what to look for");
+            for t in [&c.title, &c.traces_title] {
+                assert!(t.len() > 10 && t.len() < 90 && !t.ends_with('.') && t.contains(&c.app), "{id}: {t}");
+            }
+            assert!([&c.what, &c.traces_what, &c.clean].iter().all(|t| t.len() > 40 && t.ends_with('.')), "{id}: words");
+            assert!(c.settings.starts_with("~/") && !c.settings.contains(' '), "{id}: settings");
+            // Both sides, always: nobody is accused on one report, and the maker gets heard.
+            assert!(!c.read.is_empty() && c.read.iter().chain([&c.maker]).all(|u| u.starts_with("https://")), "{id}: both sides");
+            for t in &c.traces {
+                if let Trace::Line { pattern, .. } = t {
+                    assert!(pattern.starts_with('^'), "{id}: a word in the middle of a line proves nothing");
+                    Regex::new(pattern).unwrap();
+                }
+            }
         }
     }
 

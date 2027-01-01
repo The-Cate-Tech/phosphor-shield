@@ -38,6 +38,7 @@ install:
 	install -Dm644 data/$(ID).desktop $(DESTDIR)$(PREFIX)/share/applications/$(ID).desktop
 	install -Dm644 data/$(ID).metainfo.xml $(DESTDIR)$(PREFIX)/share/metainfo/$(ID).metainfo.xml
 	install -Dm644 data/phosphor-shield.tools.json $(DESTDIR)/usr/share/phosphor/tools/phosphor-shield.json
+	install -Dm644 docs/guide.md $(DESTDIR)/usr/share/phosphor/guides/phosphor-shield.md
 	install -Dm644 docs/phosphor-shield.1 $(DESTDIR)$(PREFIX)/share/man/man1/phosphor-shield.1
 	install -Dm644 data/icons/hicolor/scalable/apps/$(ID).svg $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/$(ID).svg
 	for z in $(SIZES); do \
@@ -49,7 +50,7 @@ uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/bin/phosphor-shield $(DESTDIR)$(LIBEXEC)/phosphor-shield-window $(DESTDIR)$(LIBEXEC)/phosphor-shield-helper \
 	      $(DESTDIR)/usr/share/polkit-1/actions/$(ID).policy $(DESTDIR)$(PREFIX)/share/applications/$(ID).desktop \
 	      $(DESTDIR)$(PREFIX)/share/metainfo/$(ID).metainfo.xml $(DESTDIR)$(PREFIX)/share/man/man1/phosphor-shield.1 \
-	      $(DESTDIR)/usr/share/phosphor/tools/phosphor-shield.json \
+	      $(DESTDIR)/usr/share/phosphor/tools/phosphor-shield.json $(DESTDIR)/usr/share/phosphor/guides/phosphor-shield.md \
 	      $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/$(ID).svg
 	for z in $(SIZES); do rm -f $(DESTDIR)$(PREFIX)/share/icons/hicolor/$${z}x$${z}/apps/$(ID).png; done
 
